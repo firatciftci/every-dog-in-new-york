@@ -196,16 +196,26 @@
 
   {#if standing.n > 0}
     <p class="mt-2.5 text-[0.9375rem] leading-snug text-foreground/85">
-      <strong class="numeric font-bold text-foreground"
-        >{count(standing.n)}</strong
-      >
-      licensed {standing.n === 1 ? "dog" : "dogs"}, {facet === "breeds"
-        ? standing.rank === 1
-          ? "the most common breed"
-          : `the ${ordinal(standing.rank)} most common of ${count(standing.of)} breeds`
-        : standing.rank === 1
-          ? "the most common name"
-          : `the ${ordinal(standing.rank)} most common name`}.
+      {#if facet === "breeds"}
+        There {standing.n === 1 ? "is" : "are"}
+        <strong class="numeric font-bold text-foreground"
+          >{count(standing.n)}</strong
+        >
+        {standing.n === 1 ? "dog" : "dogs"} on the city’s 2026 license file, which
+        makes this the {standing.rank === 1
+          ? "most common breed"
+          : `${ordinal(standing.rank)} most common of ${count(standing.of)} breeds`}.
+      {:else}
+        <strong class="numeric font-bold text-foreground"
+          >{count(standing.n)}</strong
+        >
+        {standing.n === 1 ? "dog" : "dogs"} on the city’s 2026 license file {standing.n ===
+        1
+          ? "has"
+          : "share"} this name, which is the {standing.rank === 1
+          ? "most common"
+          : `${ordinal(standing.rank)} most common`}.
+      {/if}
     </p>
   {/if}
 

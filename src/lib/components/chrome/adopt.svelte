@@ -93,10 +93,10 @@
 
     const n = city.names[nameKey(trimmed)] ?? 0;
     if (n === 0) {
-      return `At most one licensed dog in the city is named ${nameKey(trimmed)}.`;
+      return `On the city’s 2026 license file, no more than one dog is named ${nameKey(trimmed)}.`;
     }
 
-    return `${count(n)} licensed dogs in the city are named ${nameKey(trimmed)}.`;
+    return `On the city’s 2026 license file, ${count(n)} dogs are named ${nameKey(trimmed)}.`;
   });
 
   const years = $derived(

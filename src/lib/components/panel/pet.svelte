@@ -335,15 +335,15 @@
         {#if name == null}
           &nbsp;
         {:else if name.n === 0}
-          At most one licensed dog in New York is named {key}, so {dog.name}
-          has a name almost no other dog in the city shares.
+          At most one dog on the city’s 2026 license file is named {key}, so
+          {dog.name} has a name that almost no other dog in the city shares.
         {:else}
           <strong class="numeric font-bold text-foreground"
             >{count(name.n)}</strong
           >
-          licensed dogs in the city are named {key}{#if name.rank === 1}, the
-            most common name of all{:else if name.rank != null && name.rank <= 500},
-            the {ordinal(name.rank)} most common name{/if}.
+          dogs on the city’s 2026 license file are named {key}{#if name.rank === 1},
+            which is the most common name of all{:else if name.rank != null && name.rank <= 500},
+            which is the {ordinal(name.rank)} most common name{/if}.
           {#if name.here != null && name.here >= 1.5}
             An estimated {count(name.here)} of them live in {den.hood}.
           {:else if name.here != null && name.here >= 0.5}
@@ -371,12 +371,12 @@
       <li>
         <h3 class="slab text-[0.8125rem]">The breed</h3>
         <p class="mt-1 text-[0.8125rem] leading-snug text-foreground/85">
-          The city has <strong class="numeric font-bold text-foreground"
-            >{count(breed.all)}</strong
+          The city’s 2026 license file lists <strong
+            class="numeric font-bold text-foreground">{count(breed.all)}</strong
           >
-          licensed {dog.breed} dogs, {breed.rank === 1
-            ? "the most common breed"
-            : `the ${ordinal(breed.rank)} most common breed`}.
+          {dog.breed} dogs, which ranks the breed as the {breed.rank === 1
+            ? "most common"
+            : `${ordinal(breed.rank)} most common`}.
           {#if breedWords != null}
             The breed is {breedWords}.
           {/if}
