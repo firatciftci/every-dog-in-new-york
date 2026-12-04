@@ -179,8 +179,8 @@ export type Shelter = {
   phone: string;
   site: string | null;
   /**
-   * Query verified to open the shelter's own Google Maps card; null falls back to coordinates.
-   */
+  Query verified to open the shelter's own Google Maps card; null falls back to coordinates.
+  */
   maps: string | null;
   hood: string;
   lon: number;

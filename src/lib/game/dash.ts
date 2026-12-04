@@ -528,13 +528,13 @@ export class DashGame {
     }
   }
 
-  #wet(dx: number, reach: number, maxY: number, cost: number) {
+  #wet(dx: number, reach: number, maxY: number) {
     if (dx >= reach) {
       return;
     }
 
     if (this.y < maxY) {
-      this.#soak(cost);
+      this.#soak(15);
     } else {
       this.#reward(15, "Hop", "close");
     }
@@ -623,13 +623,13 @@ export class DashGame {
       }
 
       case "puddle": {
-        this.#wet(dx, 1.4, 0.3, 15);
+        this.#wet(dx, 1.4, 0.3);
 
         return;
       }
 
       case "sprinkler": {
-        this.#wet(dx, 1.3, 0.75, 15);
+        this.#wet(dx, 1.3, 0.75);
 
         return;
       }
@@ -830,12 +830,14 @@ export class DashGame {
       this.emit({ type: "sound", name: "jump" });
     }
 
-    if (this.launched && this.splashed) {
-      this.speed *= Math.max(0, 1 - 4 * dt);
-      this.finishT += dt;
-      if (this.finishT > 2.1) {
-        this.#end();
-      }
+    if (!(this.launched && this.splashed)) {
+      return;
+    }
+
+    this.speed *= Math.max(0, 1 - 4 * dt);
+    this.finishT += dt;
+    if (this.finishT > 2.1) {
+      this.#end();
     }
   }
 
@@ -1325,15 +1327,17 @@ export class DashGame {
       p.sy - 0.4 * s,
     );
     ctx.stroke(tail);
-    if (s > 24) {
-      ctx.fillStyle = pal.ink;
-      ctx.font = `${0.28 * s}px "Alfa Slab One", serif`;
-      ctx.textAlign = "left";
-      ctx.textBaseline = "alphabetic";
-      const wink = Math.sin(this.time * 2 + item.seed) * 0.05 * s;
-      ctx.fillText("z", p.sx + 0.7 * s, p.sy - 0.45 * s - wink);
-      ctx.fillText("z", p.sx + 0.88 * s, p.sy - 0.68 * s - wink * 1.5);
+    if (s <= 24) {
+      return;
     }
+
+    ctx.fillStyle = pal.ink;
+    ctx.font = `${0.28 * s}px "Alfa Slab One", serif`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    const wink = Math.sin(this.time * 2 + item.seed) * 0.05 * s;
+    ctx.fillText("z", p.sx + 0.7 * s, p.sy - 0.45 * s - wink);
+    ctx.fillText("z", p.sx + 0.88 * s, p.sy - 0.68 * s - wink * 1.5);
   }
 
   get gameSeconds() {

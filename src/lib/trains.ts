@@ -10,8 +10,8 @@ import { delaysFor, FAR_SIGN, railColor, SIGN_AS } from "#lib/rail.js";
 import { ROUTE_COLOR } from "#lib/subway.js";
 
 /**
- * at is meters along the run from the first stop.
- */
+at is meters along the run from the first stop.
+*/
 export type Stop = { name: string; at: number; city: boolean };
 
 export type Line = {
@@ -22,8 +22,8 @@ export type Line = {
   color: string;
   path: Array<[number, number]>;
   /**
-   * Cumulative meters at each vertex.
-   */
+  Cumulative meters at each vertex.
+  */
   cum: Array<number>;
   length: number;
   stops: Array<Stop>;
@@ -98,10 +98,12 @@ function sweep(graph: Graph, sources: Array<number>) {
     const out = graph[at] as Array<Step & { w: number }>;
     for (const edge of out) {
       const through = dist[at]! + edge.w;
-      if (through < dist[edge.node]!) {
-        dist[edge.node] = through;
-        prev.set(edge.node, { node: at, coords: edge.coords });
+      if (through >= dist[edge.node]!) {
+        continue;
       }
+
+      dist[edge.node] = through;
+      prev.set(edge.node, { node: at, coords: edge.coords });
     }
   }
 
@@ -232,10 +234,12 @@ function anchorOf(graph: Graph) {
     }
 
     const back = sweep(graph, [out.far]);
-    if (back.dist[back.far]! > reach) {
-      reach = back.dist[back.far]!;
-      anchor = out.far;
+    if (back.dist[back.far]! <= reach) {
+      continue;
     }
+
+    reach = back.dist[back.far]!;
+    anchor = out.far;
   }
 
   return anchor;
@@ -255,10 +259,12 @@ function headOf(graph: Graph, ends: Array<number>) {
       }
     }
 
-    if (total > widest) {
-      widest = total;
-      head = end;
+    if (total <= widest) {
+      continue;
     }
+
+    widest = total;
+    head = end;
   }
 
   return head;
@@ -348,10 +354,12 @@ function nearest(
     const dy = py - ay * t;
     const off = Math.hypot(dx, dy);
 
-    if (off < gap) {
-      gap = off;
-      at = cum[i - 1]! + Math.sqrt(len2) * t;
+    if (off >= gap) {
+      continue;
     }
+
+    gap = off;
+    at = cum[i - 1]! + Math.sqrt(len2) * t;
   }
 
   return { at, gap };
@@ -595,17 +603,17 @@ export type Car = {
   halted: boolean;
   faceLeft: boolean;
   /**
-   * The reader's own dog: never swapped for another rider, never culled off the stage.
-   */
+  The reader's own dog: never swapped for another rider, never culled off the stage.
+  */
   mine: boolean;
   /**
-   * The car the map rides with. Its rider gets off at their stop instead of handing the seat on.
-   */
+  The car the map rides with. Its rider gets off at their stop instead of handing the seat on.
+  */
   followed: boolean;
   alighted: boolean;
   /**
-   * Another reader's dog: placed from their last departure, never stepped or swapped here.
-   */
+  Another reader's dog: placed from their last departure, never stepped or swapped here.
+  */
   peer: {
     id: string;
     collar: string;
@@ -689,9 +697,9 @@ function plan(car: Car) {
 }
 
 /**
- * The rules a car runs by, with the rider pool it draws its dogs from. Nothing here
- * projects a coordinate, so a reversal or a dwell can be checked with no map.
- */
+The rules a car runs by, with the rider pool it draws its dogs from. Nothing here
+projects a coordinate, so a reversal or a dwell can be checked with no map.
+*/
 export function crew(riders: ReadonlyArray<Rider>) {
   function riderNear(spot: [number, number]) {
     let best = riders[0]!;
@@ -700,10 +708,12 @@ export function crew(riders: ReadonlyArray<Rider>) {
     for (const rider of riders) {
       const reach =
         (rider.lon - spot[0]) ** 2 + ((rider.lat - spot[1]) * 1.32) ** 2;
-      if (reach < gap) {
-        gap = reach;
-        best = rider;
+      if (reach >= gap) {
+        continue;
       }
+
+      gap = reach;
+      best = rider;
     }
 
     return best;

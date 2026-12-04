@@ -10,7 +10,7 @@ const FIRST_WAIT = 2000;
 const LONGEST_WAIT = 120_000;
 const MOST_HELLOS = 3;
 
-function readFlag(key: string) {
+function isFlagSet(key: string) {
   if (!browser) {
     return false;
   }
@@ -23,12 +23,12 @@ function readFlag(key: string) {
 }
 
 /**
- * Other readers on the map right now, and what this reader shows them in return.
- */
+Other readers on the map right now, and what this reader shows them in return.
+*/
 class Crowd {
   #count = 0;
-  #hidden = $state(readFlag(HIDDEN));
-  #off = $state(readFlag(OFF));
+  #hidden = $state(isFlagSet(HIDDEN));
+  #off = $state(isFlagSet(OFF));
   #you: string | null = null;
   #socket: WebSocket | null = null;
   #dogs: Array<Shown> = [];
@@ -36,9 +36,9 @@ class Crowd {
   #ears: AudioContext | null = null;
   peers = $state.raw<ReadonlyArray<Peer>>([]);
   /**
-   * Hellos other readers sent this reader's dogs, oldest first, until each is dismissed.
-   * `by` and `back` name the sender and the sender's dog, for a reply.
-   */
+  Hellos other readers sent this reader's dogs, oldest first, until each is dismissed.
+  `by` and `back` name the sender and the sender's dog, for a reply.
+  */
   hellos = $state.raw<
     ReadonlyArray<{
       n: number;
@@ -62,9 +62,9 @@ class Crowd {
   }
 
   /**
-   * Plays the sound for a hello, built from oscillators and noise so nothing has to load.
-   * A page in the background stays quiet.
-   */
+  Plays the sound for a hello, built from oscillators and noise so nothing has to load.
+  A page in the background stays quiet.
+  */
   #yip(kind: Kind) {
     if (document.visibilityState !== "visible") {
       return;
@@ -253,9 +253,9 @@ class Crowd {
   }
 
   /**
-   * Other readers switched off entirely: no socket, no dots, no hellos.
-   * The map's join effect reads this, so flipping it closes or reopens the socket.
-   */
+  Other readers switched off entirely: no socket, no dots, no hellos.
+  The map's join effect reads this, so flipping it closes or reopens the socket.
+  */
   get off() {
     return this.#off;
   }
@@ -278,8 +278,8 @@ class Crowd {
   }
 
   /**
-   * Opens the socket and keeps it open while the page is in view. Returns the way out.
-   */
+  Opens the socket and keeps it open while the page is in view. Returns the way out.
+  */
   join() {
     let socket: WebSocket | null = null;
     let wait = FIRST_WAIT;
@@ -327,10 +327,12 @@ class Crowd {
           this.#socket = null;
           this.peers = [];
         }
-        if (!isLeaving && document.visibilityState === "visible") {
-          retry = setTimeout(open, wait);
-          wait = Math.min(wait * 2, LONGEST_WAIT);
+        if (isLeaving || document.visibilityState !== "visible") {
+          return;
         }
+
+        retry = setTimeout(open, wait);
+        wait = Math.min(wait * 2, LONGEST_WAIT);
       });
     };
 

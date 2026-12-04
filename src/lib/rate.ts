@@ -1,9 +1,9 @@
 import type { Facet, HoodProperties } from "#lib/types.js";
 
 /**
- * Must match NAME_PRIOR and BREED_PRIOR in pipeline/build_data.py, or a panel
- * figure and a bout figure disagree about the same breed.
- */
+Must match NAME_PRIOR and BREED_PRIOR in pipeline/build_data.py, or a panel
+figure and a bout figure disagree about the same breed.
+*/
 const PRIOR: Record<Facet, number> = { breeds: 8, names: 4 };
 
 export const FACET_DENOMINATOR = {

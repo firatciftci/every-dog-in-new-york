@@ -21,7 +21,7 @@ type Tag = { peer: Peer; kept: Array<number> };
 
 type Bucket = { tokens: number; at: number };
 
-function take(
+function didSpend(
   buckets: Map<string, Bucket>,
   id: string,
   burst: number,
@@ -172,8 +172,8 @@ export class City extends DurableObject<Env> {
     if (
       target == null ||
       at === undefined ||
-      !take(this.#sent, peer.id, SENT.burst, SENT.refill) ||
-      !take(this.#heard, to, HEARD.burst, HEARD.refill)
+      !didSpend(this.#sent, peer.id, SENT.burst, SENT.refill) ||
+      !didSpend(this.#heard, to, HEARD.burst, HEARD.refill)
     ) {
       return;
     }
@@ -261,7 +261,7 @@ export class City extends DurableObject<Env> {
     if (
       typeof raw !== "string" ||
       raw.length > LONGEST ||
-      !take(this.#spent, id, BURST, REFILL)
+      !didSpend(this.#spent, id, BURST, REFILL)
     ) {
       ws.close(1008, "Too many messages");
 
@@ -287,10 +287,12 @@ export class City extends DurableObject<Env> {
       tag.kept = [];
       for (const [nth, raw] of dogs.slice(0, MOST_DOGS).entries()) {
         const shown = shownOf(raw, known);
-        if (shown != null) {
-          tag.peer.dogs.push(shown);
-          tag.kept.push(nth);
+        if (shown == null) {
+          continue;
         }
+
+        tag.peer.dogs.push(shown);
+        tag.kept.push(nth);
       }
 
       tag.peer.ride = null;

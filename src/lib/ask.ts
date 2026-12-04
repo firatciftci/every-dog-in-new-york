@@ -80,10 +80,12 @@ function bestOf<T>(
 
   for (const item of items) {
     const hit = score(text(item), needle);
-    if (hit > top) {
-      top = hit;
-      best = item;
+    if (hit <= top) {
+      continue;
     }
+
+    top = hit;
+    best = item;
   }
 
   return best;
@@ -103,10 +105,12 @@ function subjectOf(phrase: string, ctx: SuggestContext): Rival | null {
     const table = Object.entries(ctx.matrix[facet]);
     for (const [label, column] of table) {
       const hit = score(label, needle);
-      if (hit > 0 && hit + loudness(column) > top) {
-        top = hit + loudness(column);
-        best = { kind: facet, label };
+      if (!(hit > 0 && hit + loudness(column) > top)) {
+        continue;
       }
+
+      top = hit + loudness(column);
+      best = { kind: facet, label };
     }
   }
 

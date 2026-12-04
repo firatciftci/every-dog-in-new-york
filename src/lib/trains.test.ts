@@ -39,10 +39,9 @@ const riders: Array<Rider> = [
 
 const riding = crew(riders);
 
-function carAt(at: number, dir: 1 | -1, next: number) {
+function carAt(at: number, next: number) {
   const car = riding.board(line, line.stops[0]!, 1, 1, { x: 0, y: 0 });
   car.at = at;
-  car.dir = dir;
   car.next = next;
   car.dwell = 0;
   car.legs = 4;
@@ -68,7 +67,7 @@ describe("a car on the line", () => {
 
   it("waits at a platform before moving again", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.9);
-    const car = carAt(890, 1, 1);
+    const car = carAt(890, 1);
 
     riding.step(car, 1, 20);
 
@@ -85,7 +84,7 @@ describe("a car on the line", () => {
 
   it("runs late sometimes, and says why", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.01);
-    const car = carAt(890, 1, 1);
+    const car = carAt(890, 1);
 
     riding.step(car, 1, 20);
 
@@ -95,7 +94,7 @@ describe("a car on the line", () => {
 
   it("reverses at the end of the line and swaps its signs", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.9);
-    const car = carAt(1990, 1, 2);
+    const car = carAt(1990, 2);
     const was = { dest: car.dest, origin: car.origin };
 
     riding.step(car, 1, 20);
@@ -109,7 +108,7 @@ describe("a car on the line", () => {
 
   it("never steps past the last platform it knows", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.9);
-    const car = carAt(1990, 1, 9);
+    const car = carAt(1990, 9);
 
     riding.step(car, 1, 20);
 
@@ -119,7 +118,7 @@ describe("a car on the line", () => {
 
   it("picks up a new dog at a city platform when its legs run out", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.9);
-    const car = carAt(890, 1, 1);
+    const car = carAt(890, 1);
     car.legs = 1;
     car.dog = "";
 

@@ -37,8 +37,8 @@ export function collarOf(key: string) {
 }
 
 /**
- * The pipeline's clean_name: the license file stores names in capitals.
- */
+The pipeline's clean_name: the license file stores names in capitals.
+*/
 export function nameKey(name: string) {
   const upper = name.trim().toUpperCase();
 
@@ -118,8 +118,8 @@ class Kennel {
   }
 
   /**
-   * The dog whose card is open, or the first one.
-   */
+  The dog whose card is open, or the first one.
+  */
   get dog(): Pet | null {
     return (
       this.#dogs.find((d) => d.id === this.#active) ?? this.#dogs[0] ?? null

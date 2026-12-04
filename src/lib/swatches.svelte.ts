@@ -21,9 +21,9 @@ export function swatches() {
 }
 
 /**
- * A breed or a name under the pointer lights the neighborhoods the map paints in its color, the way a legend
- * row does. Nothing lights while the map paints something else, where that color sits on no neighborhood.
- */
+A breed or a name under the pointer lights the neighborhoods the map paints in its color, the way a legend
+row does. Nothing lights while the map paints something else, where that color sits on no neighborhood.
+*/
 export function lighting(facet: () => Facet) {
   const key = $derived.by(() => {
     const view = explorer.view;

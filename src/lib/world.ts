@@ -54,9 +54,9 @@ export type World = {
 };
 
 /**
- * One place a borough goes under. Every set the map draws is filtered here, so a
- * new one cannot forget the rule, and the page holds no geography.
- */
+One place a borough goes under. Every set the map draws is filtered here, so a
+new one cannot forget the rule, and the page holds no geography.
+*/
 export function worldOf(data: Loaded, hasSank: boolean): World {
   const names = parkLabels(data.parks, PARK_LABEL_MI2);
   const riders = riderPool(data.hoods, data.details, data.matrix, data.summary);
@@ -66,10 +66,12 @@ export function worldOf(data: Loaded, hasSank: boolean): World {
     let borough = "";
     for (const p of marks) {
       const reach = (p.lon - lon) ** 2 + (p.lat - lat) ** 2;
-      if (reach < best) {
-        best = reach;
-        borough = p.borough;
+      if (reach >= best) {
+        continue;
       }
+
+      best = reach;
+      borough = p.borough;
     }
 
     return borough;

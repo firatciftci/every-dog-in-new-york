@@ -74,7 +74,7 @@ export const CATEGORY_FIELDS = {
 } as const satisfies Record<CategoryField, { token: string }>;
 
 export function rateFormat(v: number) {
-  return v < 10 ? v.toFixed(1) : v.toFixed(0);
+  return v.toFixed(v < 10 ? 1 : 0);
 }
 
 export function metricFormat(metric: Metric): (v: number) => string {
@@ -483,10 +483,12 @@ function thickest(
     }
 
     const rate = n / dogs;
-    if (rate > bestRate) {
-      bestRate = rate;
-      at = i;
+    if (rate <= bestRate) {
+      continue;
     }
+
+    bestRate = rate;
+    at = i;
   }
 
   return at < 0 ? null : (named.get(ctx.matrix.slugs[at] ?? "") ?? null);
@@ -547,10 +549,12 @@ function rank(all: Array<Hit>) {
 
   for (const hit of byScore) {
     const bucket = groups.get(hit.kind) ?? [];
-    if (bucket.length < GROUP_CAP) {
-      bucket.push(hit);
-      groups.set(hit.kind, bucket);
+    if (bucket.length >= GROUP_CAP) {
+      continue;
     }
+
+    bucket.push(hit);
+    groups.set(hit.kind, bucket);
   }
 
   return groups
@@ -681,10 +685,12 @@ function mostCommon(ctx: SuggestContext, facet: Facet) {
     for (const n of column) {
       total += n;
     }
-    if (total > top) {
-      top = total;
-      best = label;
+    if (total <= top) {
+      continue;
     }
+
+    top = total;
+    best = label;
   }
 
   return best;
@@ -877,13 +883,8 @@ function splitters(reigns: ReadonlyArray<Reign>, facet: Facet, floor: number) {
     .slice(0, 8);
 }
 
-function twoOf(
-  reigns: ReadonlyArray<Reign>,
-  facet: Facet,
-  floor: number,
-  roll: Roll,
-) {
-  const pool = splitters(reigns, facet, floor);
+function twoOf(reigns: ReadonlyArray<Reign>, facet: Facet, roll: Roll) {
+  const pool = splitters(reigns, facet, 6);
   const first = pick(pool, roll);
   const second = pick(
     pool.filter((r) => r.label !== first?.label),
@@ -919,7 +920,7 @@ const GAMBITS: Array<(b: Board) => Leap | null> = [
   },
 
   (b) => {
-    const pair = twoOf(b.reigns, "breeds", 6, b.roll);
+    const pair = twoOf(b.reigns, "breeds", b.roll);
 
     return pair == null
       ? null
@@ -933,7 +934,7 @@ const GAMBITS: Array<(b: Board) => Leap | null> = [
   },
 
   (b) => {
-    const pair = twoOf(b.reigns, "names", 6, b.roll);
+    const pair = twoOf(b.reigns, "names", b.roll);
 
     return pair == null
       ? null

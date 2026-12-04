@@ -7,8 +7,8 @@ export const EASE = 620;
 const isCalm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * bottomFraction stays a fraction: feeding a live pixel height into fitBounds loops with MapLibre resize.
- */
+bottomFraction stays a fraction: feeding a live pixel height into fitBounds loops with MapLibre resize.
+*/
 export type Padding = {
   left: number;
   right: number;
@@ -17,8 +17,8 @@ export type Padding = {
 };
 
 /**
- * Padding wider than the canvas makes fitBounds pick a nonsense camera.
- */
+Padding wider than the canvas makes fitBounds pick a nonsense camera.
+*/
 function resolve(instance: MapLibreMap, padding: Padding) {
   const canvas = instance.getCanvas();
   const capX = canvas.clientWidth * 0.4;
@@ -33,8 +33,8 @@ function resolve(instance: MapLibreMap, padding: Padding) {
 }
 
 /**
- * The drawable rectangle inside the padding, in canvas pixels.
- */
+The drawable rectangle inside the padding, in canvas pixels.
+*/
 export function stage(instance: MapLibreMap, padding: Padding) {
   const canvas = instance.getCanvas();
   const pad = resolve(instance, padding);

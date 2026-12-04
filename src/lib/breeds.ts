@@ -348,8 +348,8 @@ export function plateUrl(breed: string): string {
 }
 
 /**
- * "a Beagle", "an Akita", or "a mixed breed", for a sentence about one dog.
- */
+"a Beagle", "an Akita", or "a mixed breed", for a sentence about one dog.
+*/
 export function aBreed(breed: string) {
   if (breed === MIXED) {
     return "a mixed breed";

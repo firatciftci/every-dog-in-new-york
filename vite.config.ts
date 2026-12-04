@@ -15,10 +15,10 @@ export default defineConfig({
     }),
     {
       /**
-       * MapLibre's worker only import()s its RTL-text plugin, which we never load.
-       * Vite rewrites the dynamic import and pulls in /@vite/client, which throws in a
-       * worker because there is no document. Removing the dead call leaves nothing to rewrite.
-       */
+      MapLibre's worker only import()s its RTL-text plugin, which we never load.
+      Vite rewrites the dynamic import and pulls in /@vite/client, which throws in a
+      worker because there is no document. Removing the dead call leaves nothing to rewrite.
+      */
       name: "maplibre-worker-drop-rtl-plugin-loader",
       apply: "serve",
       transform(code, id) {

@@ -191,8 +191,8 @@ type Painting = {
   unit: (v: number) => string;
   matched: number | null;
   /**
-   * The two-way ramp has a middle that means no change.
-   */
+  The two-way ramp has a middle that means no change.
+  */
   diverging: boolean;
 };
 
@@ -453,8 +453,8 @@ type LayerBase = {
   label: string;
   short: string;
   /**
-   * Must stay under fifty characters to fit one line in a 280px sheet.
-   */
+  Must stay under fifty characters to fit one line in a 280px sheet.
+  */
   gloss: string;
   caption: string;
   readout: (p: PaintedProperties) => Readout;
@@ -472,8 +472,8 @@ export type LayerDef =
       read: (p: HoodProperties) => number;
       unit: (v: number) => string;
       /**
-       * Fixed breaks on the two-way ramp, centered on no change, instead of quantiles.
-       */
+      Fixed breaks on the two-way ramp, centered on no change, instead of quantiles.
+      */
       fixed?: ReadonlyArray<number>;
     });
 
@@ -845,9 +845,9 @@ function paintBout(
 }
 
 /**
- * Legend counts exclude the active categorical rule; against the live cut every
- * other row would read 0. A rule replaces the one on its field, it does not stack.
- */
+Legend counts exclude the active categorical rule; against the live cut every
+other row would read 0. A rule replaces the one on its field, it does not stack.
+*/
 function tallyFor(
   hoods: HoodCollection,
   matrix: Matrix,

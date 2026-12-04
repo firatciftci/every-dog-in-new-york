@@ -12,7 +12,6 @@
     hello: {
       n: number;
       dog: number;
-      kind: Kind;
       from: Shown | null;
       by: string;
       back: number | null;

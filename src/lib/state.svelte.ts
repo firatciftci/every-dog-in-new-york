@@ -47,7 +47,7 @@ const DRYING = 120_000; // 2 minutes
 // ms; delay before a ducked sheet comes back after the map stops moving.
 const BACK = 700;
 
-function introAlreadySeen() {
+function wasIntroSeen() {
   if (!browser) {
     return false;
   }
@@ -63,8 +63,8 @@ class Explorer {
   #query = $state<Query | null>(null);
 
   /**
-   * One $derived per field; deriving the whole query would rerun every reader on any key change.
-   */
+  One $derived per field; deriving the whole query would rerun every reader on any key change.
+  */
   #layer = $derived(readLayer(this.#query?.v ?? ""));
   #breed = $derived(this.#query?.breed ?? "");
   #name = $derived(this.#query?.name ?? "");
@@ -80,12 +80,12 @@ class Explorer {
 
   #ducked: Detent | null = null;
   /**
-   * The rest the sheet had before an expanded park notice shut it.
-   */
+  The rest the sheet had before an expanded park notice shut it.
+  */
   #behind: Detent | null = null;
   /**
-   * Separate from #ducked: a reader raising the sheet mid-pan must not be re-ducked by inertia frames.
-   */
+  Separate from #ducked: a reader raising the sheet mid-pan must not be re-ducked by inertia frames.
+  */
   #moving = false;
   #back: ReturnType<typeof setTimeout> | undefined;
   #calm: ReturnType<typeof setTimeout> | undefined;
@@ -100,9 +100,9 @@ class Explorer {
   #resolved = $derived(resolveView(this.#asked));
 
   /**
-   * Topmost first. A new overlay is one entry here, and nothing else: both the
-   * Escape ladder and dialogUp read this list.
-   */
+  Topmost first. A new overlay is one entry here, and nothing else: both the
+  Escape ladder and dialogUp read this list.
+  */
   #overlays: ReadonlyArray<{ up: () => boolean; shut: () => void }> = [
     { up: () => this.game != null, shut: () => (this.game = null) },
     { up: () => this.story != null, shut: () => (this.story = null) },
@@ -122,9 +122,9 @@ class Explorer {
   #petOpen = $state(false);
 
   /**
-   * Private on purpose: every rest has to pass holdSheet, and a two-way bind on this
-   * field would walk straight past it.
-   */
+  Private on purpose: every rest has to pass holdSheet, and a two-way bind on this
+  field would walk straight past it.
+  */
   #sheet = $state<Detent>("peek");
   #frontFor = $state<string | null>(null);
 
@@ -134,12 +134,12 @@ class Explorer {
 
   searchSeed = $state<string | null>(null);
 
-  intro = $state(!introAlreadySeen());
+  intro = $state(!wasIntroSeen());
   about = $state(false);
   maker = $state(false);
   /**
-   * The dog form: a new dog, or the open card's dog.
-   */
+  The dog form: a new dog, or the open card's dog.
+  */
   adopting = $state<"new" | "edit" | null>(null);
   help = $state(false);
   search = $state(false);
@@ -151,18 +151,18 @@ class Explorer {
   lightbox = $state<Lightbox | null>(null);
 
   /**
-   * The reader's own dog on a train: a route and the terminal it signs.
-   */
+  The reader's own dog on a train: a route and the terminal it signs.
+  */
   ride = $state<{ route: string; sign: string; id: string } | null>(null);
 
   /**
-   * Counter, not payload: bumped to bring the camera back to the riding dog.
-   */
+  Counter, not payload: bumped to bring the camera back to the riding dog.
+  */
   follow = $state(0);
 
   /**
-   * Counter, not payload: bumped each time a dog card opens, so the map goes to meet them.
-   */
+  Counter, not payload: bumped each time a dog card opens, so the map goes to meet them.
+  */
   petTick = $state(0);
 
   sank = $state(false);
@@ -174,33 +174,33 @@ class Explorer {
   dripping = $state(false);
 
   /**
-   * -1 is the folded walk; otherwise the stop the reader is on.
-   */
+  -1 is the folded walk; otherwise the stop the reader is on.
+  */
   walk = $state(-1);
 
   /**
-   * The narrator bubble's hook page, phone only. The phone reader meets the hook
-   * there instead of being dropped straight into the first stop.
-   */
+  The narrator bubble's hook page, phone only. The phone reader meets the hook
+  there instead of being dropped straight into the first stop.
+  */
   greeting = $state(false);
 
   /**
-   * Counter, not payload, so the effect that reads it never writes what it reads.
-   */
+  Counter, not payload, so the effect that reads it never writes what it reads.
+  */
   zoomTick = $state(0);
 
   /**
-   * True while the reader's own hand moves the map, plus a cooldown. The walk card
-   * steps out of the way for as long as it holds.
-   */
+  True while the reader's own hand moves the map, plus a cooldown. The walk card
+  steps out of the way for as long as it holds.
+  */
   roaming = $state(false);
 
   #ask(next: Partial<Shared>) {
     this.#query?.update(
       writeShared({
         /**
-         * this.layer (the derived reading), not #layer, so a stale link resyncs.
-         */
+        this.layer (the derived reading), not #layer, so a stale link resyncs.
+        */
         layer: this.layer,
         focus: this.#focus,
         filters: this.#filters,
@@ -358,8 +358,8 @@ class Explorer {
   }
 
   /**
-   * Only assign on change; a fresh object per mouse move would rerun every reader.
-   */
+  Only assign on change; a fresh object per mouse move would rerun every reader.
+  */
   point(field: Pointing["field"], value: string | null) {
     const now = this.#pointing;
 
@@ -413,10 +413,12 @@ class Explorer {
   closePet() {
     this.#petOpen = false;
     this.ride = null;
-    if (this.#front === "pet") {
-      this.#front = this.selected == null ? "city" : "place";
-      this.#frontFor = this.selected;
+    if (this.#front !== "pet") {
+      return;
     }
+
+    this.#front = this.selected == null ? "city" : "place";
+    this.#frontFor = this.selected;
   }
 
   get subject(): Focus | null {
@@ -504,10 +506,10 @@ class Explorer {
   }
 
   /**
-   * Called on every frame the reader's own hand drives. The cooldown is armed here
-   * and not on moveend: a wheel against the zoom floor moves nothing, and the card
-   * would stay out of the way for good.
-   */
+  Called on every frame the reader's own hand drives. The cooldown is armed here
+  and not on moveend: a wheel against the zoom floor moves nothing, and the card
+  would stay out of the way for good.
+  */
   roam() {
     this.roaming = true;
     clearTimeout(this.#calm);
@@ -523,10 +525,12 @@ class Explorer {
     }
 
     this.#moving = true;
-    if (this.#sheet !== "shut") {
-      this.#ducked = this.#sheet;
-      this.#sheet = "shut";
+    if (this.#sheet === "shut") {
+      return;
     }
+
+    this.#ducked = this.#sheet;
+    this.#sheet = "shut";
   }
 
   freeSheet() {
@@ -578,8 +582,8 @@ class Explorer {
   }
 
   /**
-   * Every manual rest must pass through here or a pending #back timer re-raises the sheet.
-   */
+  Every manual rest must pass through here or a pending #back timer re-raises the sheet.
+  */
   holdSheet() {
     clearTimeout(this.#back);
     this.#ducked = null;
@@ -698,8 +702,8 @@ class Explorer {
   }
 
   /**
-   * One #ask; removeFilter then setFocus would be two writes in one tick and a race.
-   */
+  One #ask; removeFilter then setFocus would be two writes in one tick and a race.
+  */
   showSubject(facet: Facet, label: string, as: "live" | "lead" | "stand") {
     const { top, distinct } = FACET_FIELDS[facet];
     const mine = new Set([`in:${top}`, `in:${distinct}`]);
@@ -734,9 +738,9 @@ class Explorer {
   }
 
   /**
-   * The phone map is too small to find a newly lit set by eye, so a breed or a name
-   * brings the camera with it. The wide map already shows the whole city.
-   */
+  The phone map is too small to find a newly lit set by eye, so a breed or a name
+  brings the camera with it. The wide map already shows the whole city.
+  */
   zoomIfNarrow() {
     if (browser && isNarrowLayout()) {
       this.zoomToMatches();

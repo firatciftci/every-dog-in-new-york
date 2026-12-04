@@ -1,4 +1,3 @@
-/* eslint-disable unused-imports/no-unused-vars */
 import antfu, {
   GLOB_HTML,
   GLOB_MARKDOWN,
@@ -9,11 +8,11 @@ import antfu, {
 import { recommended as inlineUtilities } from "eslint-plugin-inline-utilities";
 
 /**
- * Syntax-only TypeScript rules, safe in `typescript.overrides` (the base,
- * non-type-aware block).
- *
- * @type {import('@antfu/eslint-config').OptionsOverrides['overrides']}
- */
+Syntax-only TypeScript rules, safe in `typescript.overrides` (the base,
+non-type-aware block).
+
+@type {import('@antfu/eslint-config').OptionsOverrides['overrides']}
+*/
 const tsSyntacticOverrides = {
   "ts/array-type": ["error", { default: "generic" }],
   "ts/consistent-indexed-object-style": ["error", "record"],
@@ -28,12 +27,12 @@ const tsSyntacticOverrides = {
 };
 
 /**
- * Type-aware TypeScript rules; these must go in `typescript.overridesTypeAware`,
- * otherwise antfu's type-aware block (applied after the base block) silently
- * re-overrides them. See https://github.com/antfu/eslint-config/issues/521.
- *
- * @type {import('@antfu/eslint-config').OptionsOverrides['overrides']}
- */
+Type-aware TypeScript rules; these must go in `typescript.overridesTypeAware`,
+otherwise antfu's type-aware block (applied after the base block) silently
+re-overrides them. See https://github.com/antfu/eslint-config/issues/521.
+
+@type {import('@antfu/eslint-config').OptionsOverrides['overrides']}
+*/
 const tsTypeAwareOverrides = {
   "ts/non-nullable-type-assertion-style": "error",
   "ts/no-array-delete": "error",
@@ -144,5 +143,10 @@ export default antfu({
     name: "local/plain-text-parser",
     files: [GLOB_STYLE, GLOB_MARKDOWN, GLOB_XML, GLOB_HTML],
     languageOptions: { parser: parserPlain },
+  })
+  .append({
+    name: "local/worker-websocket-upgrade",
+    files: ["worker/index.ts"],
+    rules: { "unicorn/no-invalid-response-options": "off" },
   })
   .append(inlineUtilities);

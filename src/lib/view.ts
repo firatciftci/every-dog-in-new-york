@@ -14,9 +14,9 @@ export type Asked = {
 };
 
 /**
- * A rule on the other winner field of the same facet reads as a request for that
- * layer, so a stale link resyncs instead of painting the wrong column.
- */
+A rule on the other winner field of the same facet reads as a request for that
+layer, so a stale link resyncs instead of painting the wrong column.
+*/
 function readingOf(
   layer: LayerId,
   filters: ReadonlyArray<Filter>,

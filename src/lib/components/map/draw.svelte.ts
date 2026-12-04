@@ -1,7 +1,7 @@
 /**
- * What the map draws on top of the choropleth. Read only inside the map, so it stays
- * out of the explorer, where every reader would have to learn it.
- */
+What the map draws on top of the choropleth. Read only inside the map, so it stays
+out of the explorer, where every reader would have to learn it.
+*/
 class Draw {
   labels = $state(true);
   plates = $state(true);

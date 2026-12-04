@@ -1,7 +1,7 @@
 /**
- * The messages between a reader's page and the City Durable Object in `worker/index.ts`.
- * Nothing here runs in either place, so both can import it.
- */
+The messages between a reader's page and the City Durable Object in `worker/index.ts`.
+Nothing here runs in either place, so both can import it.
+*/
 
 export type Shown = {
   name: string | null;

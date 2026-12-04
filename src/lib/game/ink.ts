@@ -14,10 +14,10 @@ export type Cam = {
 };
 
 /**
- * The arena hands both games the same camera, so a frame borrows it and gives it
- * back. The field list lives here once: a game that writes one the caller forgot
- * to save is what makes the other game's camera drift on the next run.
- */
+The arena hands both games the same camera, so a frame borrows it and gives it
+back. The field list lives here once: a game that writes one the caller forgot
+to save is what makes the other game's camera drift on the next run.
+*/
 export function borrow(cam: Cam, frame: Partial<Cam>) {
   const rest = {
     z: cam.z,
@@ -214,12 +214,14 @@ function groundBands(
       band.closePath();
       ctx.fillStyle = pal.grass;
       ctx.fill(band);
-      if (stripe > 0 && k % 2 === 1) {
-        ctx.fillStyle = pal.ink;
-        ctx.globalAlpha = 0.045;
-        ctx.fill(band);
-        ctx.globalAlpha = 1;
+      if (!(stripe > 0 && k % 2 === 1)) {
+        continue;
       }
+
+      ctx.fillStyle = pal.ink;
+      ctx.globalAlpha = 0.045;
+      ctx.fill(band);
+      ctx.globalAlpha = 1;
     }
   }
 }
@@ -483,16 +485,18 @@ export function ball(
   ctx.lineWidth = Math.max(0.8, rr * 0.11);
   ctx.stroke();
 
-  if (rr > 4) {
-    ctx.strokeStyle = pal.seam;
-    ctx.lineWidth = Math.max(0.8, rr * 0.09);
-    ctx.beginPath();
-    ctx.arc(p.sx - rr * 1.05, p.sy, rr * 1.1, -0.62, 0.62);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(p.sx + rr * 1.05, p.sy, rr * 1.1, Math.PI - 0.62, Math.PI + 0.62);
-    ctx.stroke();
+  if (rr <= 4) {
+    return;
   }
+
+  ctx.strokeStyle = pal.seam;
+  ctx.lineWidth = Math.max(0.8, rr * 0.09);
+  ctx.beginPath();
+  ctx.arc(p.sx - rr * 1.05, p.sy, rr * 1.1, -0.62, 0.62);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(p.sx + rr * 1.05, p.sy, rr * 1.1, Math.PI - 0.62, Math.PI + 0.62);
+  ctx.stroke();
 }
 
 export function squirrel(
@@ -834,22 +838,24 @@ export function bagel(
   ctx.ellipse(p.sx, p.sy + r * 0.05, r * 0.36, r * 0.3, 0, 0, TAU);
   ctx.fill();
   ctx.stroke();
-  if (r > 6) {
-    ctx.fillStyle = pal.ink;
-    for (let i = 0; i < 7; i += 1) {
-      const a = (i / 7) * TAU + 0.4;
-      ctx.beginPath();
-      ctx.ellipse(
-        p.sx + Math.cos(a) * r * 0.64,
-        p.sy + Math.sin(a) * r * 0.54,
-        r * 0.07,
-        r * 0.045,
-        a,
-        0,
-        TAU,
-      );
-      ctx.fill();
-    }
+  if (r <= 6) {
+    return;
+  }
+
+  ctx.fillStyle = pal.ink;
+  for (let i = 0; i < 7; i += 1) {
+    const a = (i / 7) * TAU + 0.4;
+    ctx.beginPath();
+    ctx.ellipse(
+      p.sx + Math.cos(a) * r * 0.64,
+      p.sy + Math.sin(a) * r * 0.54,
+      r * 0.07,
+      r * 0.045,
+      a,
+      0,
+      TAU,
+    );
+    ctx.fill();
   }
 }
 
@@ -1890,12 +1896,8 @@ function limb(
   path.lineTo(x2, y2);
 }
 
-function hairOf(
-  ctx: CanvasRenderingContext2D,
-  look: Look,
-  hx: number,
-  hy: number,
-) {
+function hairOf(ctx: CanvasRenderingContext2D, look: Look, hx: number) {
+  const hy = -42.6;
   const r = 3.7;
   ctx.beginPath();
   switch (look.hair) {
@@ -2064,7 +2066,7 @@ function standing(ctx: CanvasRenderingContext2D, look: Look, phase: number) {
   ctx.beginPath();
   ctx.rect(-1.2, -40.5, 2.4, 3);
   ctx.fill();
-  hairOf(ctx, look, 1, -42.6);
+  hairOf(ctx, look, 1);
 }
 
 function rolling(
@@ -2145,7 +2147,7 @@ function rolling(
   ctx.beginPath();
   ctx.rect(-1.6, -40.5, 2.4, 3);
   ctx.fill();
-  hairOf(ctx, look, 0, -42.6);
+  hairOf(ctx, look, 0);
 }
 
 export function handAt(cam: Cam, x: number, z: number, look: Look) {

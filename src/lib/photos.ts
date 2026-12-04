@@ -15,8 +15,8 @@ type Album = {
   says: Record<string, Said>;
   of: Record<string, string>;
   /**
-   * Like `of`, minus breeds whose article is about a different dog.
-   */
+  Like `of`, minus breeds whose article is about a different dog.
+  */
   about: Record<string, string>;
 };
 

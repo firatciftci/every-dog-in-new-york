@@ -1,6 +1,6 @@
 /**
- * Every `try` string is a button that puts that text in the search box, so each one must parse.
- */
+Every `try` string is a button that puts that text in the search box, so each one must parse.
+*/
 export const HELP = {
   title: "Search the map",
   dek: "Type a breed, a name, or a place. The box says what it understood before anything changes.",

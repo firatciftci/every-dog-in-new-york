@@ -3,8 +3,8 @@ import type { Car, Line } from "#lib/trains.js";
 export const fleet = $state<Array<Car>>([]);
 
 /**
- * The built services, for the ticket booth on the reader's own dog card.
- */
+The built services, for the ticket booth on the reader's own dog card.
+*/
 export const yard = $state<{ lines: Array<Line> }>({ lines: [] });
 
 export function carUnder(at: { x: number; y: number }) {

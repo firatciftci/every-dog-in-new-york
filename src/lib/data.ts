@@ -76,10 +76,12 @@ function labelOrder(
     let best = -1;
     for (const [i, mark] of left.entries()) {
       const score = Math.sqrt(mark.dogs) * (apart[i] ?? 0);
-      if (score > best) {
-        best = score;
-        pick = i;
+      if (score <= best) {
+        continue;
       }
+
+      best = score;
+      pick = i;
     }
 
     const won = left[pick];

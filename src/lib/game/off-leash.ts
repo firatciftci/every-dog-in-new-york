@@ -8,10 +8,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export type OffLeash = ReturnType<typeof offLeash>;
 
 /**
- * Play always ends on the hour, so the park's start is the only number: the run is
- * however long it takes to reach it at RATE game seconds a second. Every reader of
- * the time asks this, and nothing else divides, multiplies or names an hour.
- */
+Play always ends on the hour, so the park's start is the only number: the run is
+however long it takes to reach it at RATE game seconds a second. Every reader of
+the time asks this, and nothing else divides, multiplies or names an hour.
+*/
 export function offLeash(park: Park, isNight: boolean) {
   const start = park.startMinute * 60;
   const played = HOUR - start;

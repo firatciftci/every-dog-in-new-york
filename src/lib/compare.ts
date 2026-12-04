@@ -226,9 +226,11 @@ function facetTop(
 }
 
 function held(rival: Rival, standing: ReadonlyArray<HoodProperties>) {
-  return rival.kind === "hood"
-    ? standing.filter((p) => p.slug === rival.slug)
-    : standing.filter((p) => p.borough === rival.label);
+  return standing.filter(
+    rival.kind === "hood"
+      ? (p) => p.slug === rival.slug
+      : (p) => p.borough === rival.label,
+  );
 }
 
 export function ledgers(

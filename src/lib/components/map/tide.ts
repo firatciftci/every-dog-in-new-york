@@ -11,6 +11,6 @@ export type SunkShapes = FeatureCollection<
 >;
 
 /**
- * Kept out of sink-layer.svelte: ESLint's type program cannot read named exports from .svelte files.
- */
+Kept out of sink-layer.svelte: ESLint's type program cannot read named exports from .svelte files.
+*/
 export const SWELL = 2000;

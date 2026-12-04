@@ -327,24 +327,26 @@ export class WalkerGame {
       this.#award("hands");
     }
 
-    if (!isQuiet) {
-      this.clients += 1;
-      this.bonus += 40;
-      if (this.clients >= 6) {
-        this.#award("clients");
-      }
-
-      this.emit({ type: "sound", name: "ding" });
-      this.emit({
-        type: "stamp",
-        text: `+40 ${name} the ${breed} joins`,
-        tone: "good",
-      });
-      this.emit({
-        type: "say",
-        text: `${name} the ${breed} joins the pack. ${this.pack.length} dogs.`,
-      });
+    if (isQuiet) {
+      return;
     }
+
+    this.clients += 1;
+    this.bonus += 40;
+    if (this.clients >= 6) {
+      this.#award("clients");
+    }
+
+    this.emit({ type: "sound", name: "ding" });
+    this.emit({
+      type: "stamp",
+      text: `+40 ${name} the ${breed} joins`,
+      tone: "good",
+    });
+    this.emit({
+      type: "say",
+      text: `${name} the ${breed} joins the pack. ${this.pack.length} dogs.`,
+    });
   }
 
   #reslot() {
@@ -512,10 +514,12 @@ export class WalkerGame {
       }
 
       const gap = Math.hypot(t.x - d.x, t.z - d.z);
-      if (gap < bestGap) {
-        bestGap = gap;
-        best = { x: t.x, z: t.z, pull: this.#pullOf(t.kind) };
+      if (gap >= bestGap) {
+        continue;
       }
+
+      bestGap = gap;
+      best = { x: t.x, z: t.z, pull: this.#pullOf(t.kind) };
     }
 
     return this.#lure(d) ?? best;
@@ -541,11 +545,11 @@ export class WalkerGame {
         continue;
       }
 
-      if (t.z < this.z || t.z > d.z + 0.3) {
-        continue;
-      }
-
-      if ((t.x - this.x) * (t.x - d.x) >= 0) {
+      if (
+        t.z < this.z ||
+        t.z > d.z + 0.3 ||
+        (t.x - this.x) * (t.x - d.x) >= 0
+      ) {
         continue;
       }
 
@@ -624,22 +628,24 @@ export class WalkerGame {
       return;
     }
 
-    if (d.looseT >= LOOSE_SECONDS) {
-      this.pack = this.pack.filter((o) => o !== d);
-      this.#reslot();
-      this.lost += 1;
-      this.penalty += 150;
-      this.emit({ type: "sound", name: "lost" });
-      this.emit({
-        type: "stamp",
-        text: `−150 ${d.name} ${this.#pick(LOSE_TEXT)}`,
-        tone: "bad",
-      });
-      this.emit({
-        type: "say",
-        text: `${d.name} is gone. ${this.pack.length} dogs left.`,
-      });
+    if (d.looseT < LOOSE_SECONDS) {
+      return;
     }
+
+    this.pack = this.pack.filter((o) => o !== d);
+    this.#reslot();
+    this.lost += 1;
+    this.penalty += 150;
+    this.emit({ type: "sound", name: "lost" });
+    this.emit({
+      type: "stamp",
+      text: `−150 ${d.name} ${this.#pick(LOSE_TEXT)}`,
+      tone: "bad",
+    });
+    this.emit({
+      type: "say",
+      text: `${d.name} is gone. ${this.pack.length} dogs left.`,
+    });
   }
 
   #wants(d: Dog) {
@@ -989,17 +995,19 @@ export class WalkerGame {
       this.clock.minutes - 1,
       Math.floor(this.clock.tick(this.time) / 60),
     );
-    if (minute !== this.phase) {
-      this.phase = minute;
-      this.emit({ type: "sound", name: "tick" });
-      const words = this.clock.isNight
-        ? ["the night owls come out", "last call at the dog run"]
-        : ["the park fills up", "rush hour"];
-      this.emit({
-        type: "banner",
-        text: `${this.clock.stamp(minute)} · ${words[minute - 1] ?? ""}`,
-      });
+    if (minute === this.phase) {
+      return;
     }
+
+    this.phase = minute;
+    this.emit({ type: "sound", name: "tick" });
+    const words = this.clock.isNight
+      ? ["the night owls come out", "last call at the dog run"]
+      : ["the park fills up", "rush hour"];
+    this.emit({
+      type: "banner",
+      text: `${this.clock.stamp(minute)} · ${words[minute - 1] ?? ""}`,
+    });
   }
 
   #finish(why: string) {
@@ -1151,14 +1159,16 @@ export class WalkerGame {
           : DOG_H;
     shadow(ctx, cam, pal, d.x, d.z, 0.9, h);
     cutout(ctx, cam, pal, d.img, d.x, bob, d.z, h, d.face < 0, lean);
-    if (d.looseT > 0) {
-      const p = project(cam, d.x, h + 0.35, d.z);
-      ctx.fillStyle = pal.blanket;
-      ctx.font = `${Math.max(10, 0.5 * p.s)}px "Alfa Slab One", serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "bottom";
-      ctx.fillText(String(Math.ceil(LOOSE_SECONDS - d.looseT)), p.sx, p.sy);
+    if (d.looseT <= 0) {
+      return;
     }
+
+    const p = project(cam, d.x, h + 0.35, d.z);
+    ctx.fillStyle = pal.blanket;
+    ctx.font = `${Math.max(10, 0.5 * p.s)}px "Alfa Slab One", serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    ctx.fillText(String(Math.ceil(LOOSE_SECONDS - d.looseT)), p.sx, p.sy);
   }
 
   #drawLeashes(

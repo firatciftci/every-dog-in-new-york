@@ -38,9 +38,9 @@ function read(): Kennel {
 }
 
 /**
- * The one holder of what a player has done. Both the arena and the park notice read
- * this book, so a run recorded in one shows up in the other without a remount.
- */
+The one holder of what a player has done. Both the arena and the park notice read
+this book, so a run recorded in one shows up in the other without a remount.
+*/
 class Book {
   #held = $state<Kennel>(read());
 

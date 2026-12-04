@@ -136,8 +136,8 @@ function recolorFor(theme: MapTheme): Record<string, Record<string, unknown>> {
     landcover_wood: { "fill-color": ink.green, "fill-opacity": 0.6 },
 
     /**
-     * Not a Positron layer; `beach` adds it below, listed here so `reink` repaints it too.
-     */
+    Not a Positron layer; `beach` adds it below, listed here so `reink` repaints it too.
+    */
     landcover_sand: { "fill-color": ink.sand },
 
     road_area_pier: { "fill-color": ink.paper },
