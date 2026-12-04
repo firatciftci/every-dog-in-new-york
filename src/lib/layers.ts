@@ -14,6 +14,7 @@ import type {
   Readout,
   View,
 } from "#lib/types.js";
+import { COMPLAINTS_THROUGH, FILE_YEAR } from "#lib/edition.js";
 import {
   filterKey,
   matching,
@@ -592,8 +593,7 @@ const LAYERS: ReadonlyArray<LayerDef> = [
     gloss: "Complaints per 100 licensed dogs.",
     read: (p) => p.complaints_per_100_dogs,
     unit: (v) => v.toFixed(1),
-    caption:
-      "Complaints about barking, dog waste, and dogs off leash from the twelve months ending August 2026, placed by their coordinates and divided by the estimated licensed dogs living there. Each shade holds a seventh of the neighborhoods.",
+    caption: `Complaints about barking, dog waste, and dogs off leash from the twelve months ending ${COMPLAINTS_THROUGH}, placed by their coordinates and divided by the estimated licensed dogs living there. Each shade holds a seventh of the neighborhoods.`,
     readout: (p) => ({
       headline: p.complaints_per_100_dogs.toFixed(1),
       sub: "complaints to 311 per 100 dogs",
@@ -608,8 +608,7 @@ const LAYERS: ReadonlyArray<LayerDef> = [
     read: (p) => p.share_change,
     unit: change,
     fixed: CHANGE_BREAKS,
-    caption:
-      "Each neighborhood’s share of the city’s licensed dogs on the 2026 file against its share on the 2016 file. The city builds its yearly files in different ways, so only shares compare. Neighborhoods with more new homes tended to gain more, though some gained without building.",
+    caption: `Each neighborhood’s share of the city’s licensed dogs on the ${FILE_YEAR} file against its share on the 2016 file. The city builds its yearly files in different ways, so only shares compare. Neighborhoods with more new homes tended to gain more, though some gained without building.`,
     readout: (p) => ({
       headline: change(p.share_change),
       sub: "in its share of the city’s dogs since 2016",
@@ -623,8 +622,7 @@ const LAYERS: ReadonlyArray<LayerDef> = [
     gloss: "Dogs born in 2020 against 2019 and 2021.",
     read: (p) => p.class_2020,
     unit: change,
-    caption:
-      "Dogs born in 2020 on the 2026 file against the average of 2019 and 2021. Across the city the 2020 class is about a quarter larger. The map pulls neighborhoods with few dogs toward the city’s figure. Each shade holds a seventh of the neighborhoods.",
+    caption: `Dogs born in 2020 on the ${FILE_YEAR} file against the average of 2019 and 2021. Across the city the 2020 class is about a quarter larger. The map pulls neighborhoods with few dogs toward the city’s figure. Each shade holds a seventh of the neighborhoods.`,
     readout: (p) => ({
       headline: change(p.class_2020),
       sub: "dogs born in 2020, against 2019 and 2021",

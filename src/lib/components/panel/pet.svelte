@@ -8,6 +8,7 @@
   import Plate from "#lib/components/brand/plate.svelte";
   import City from "#lib/components/story/city.svelte";
   import { crowd } from "#lib/crowd.svelte.js";
+  import { FILE_YEAR } from "#lib/edition.js";
   import { PARKS } from "#lib/game/parks.js";
   import { collarOf, everyone, MIXED, nameKey, pet } from "#lib/pet.svelte.js";
   import { explorer } from "#lib/state.svelte.js";
@@ -335,13 +336,14 @@
         {#if name == null}
           &nbsp;
         {:else if name.n === 0}
-          At most one dog on the city’s 2026 license file is named {key}, so
+          At most one dog on the city’s {FILE_YEAR} license file is named {key},
+          so
           {dog.name} has a name that almost no other dog in the city shares.
         {:else}
           <strong class="numeric font-bold text-foreground"
             >{count(name.n)}</strong
           >
-          dogs on the city’s 2026 license file are named {key}{#if name.rank === 1},
+          dogs on the city’s {FILE_YEAR} license file are named {key}{#if name.rank === 1},
             which is the most common name of all{:else if name.rank != null && name.rank <= 500},
             which is the {ordinal(name.rank)} most common name{/if}.
           {#if name.here != null && name.here >= 1.5}
@@ -371,8 +373,9 @@
       <li>
         <h3 class="slab text-[0.8125rem]">The breed</h3>
         <p class="mt-1 text-[0.8125rem] leading-snug text-foreground/85">
-          The city’s 2026 license file lists <strong
-            class="numeric font-bold text-foreground">{count(breed.all)}</strong
+          The city’s {FILE_YEAR} license file lists
+          <strong class="numeric font-bold text-foreground"
+            >{count(breed.all)}</strong
           >
           {dog.breed} dogs, which ranks the breed as the {breed.rank === 1
             ? "most common"

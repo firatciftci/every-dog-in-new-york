@@ -7,6 +7,7 @@
   import Gallery from "#lib/components/panel/gallery.svelte";
   import PetTag from "#lib/components/panel/pet-tag.svelte";
   import Trend from "#lib/components/panel/trend.svelte";
+  import { FILE_YEAR } from "#lib/edition.js";
   import { everyone, nameKey, pet } from "#lib/pet.svelte.js";
   import { saidOf } from "#lib/photos.js";
   import { filterKey, wouldKeep } from "#lib/query.js";
@@ -201,18 +202,17 @@
         <strong class="numeric font-bold text-foreground"
           >{count(standing.n)}</strong
         >
-        {standing.n === 1 ? "dog" : "dogs"} on the city’s 2026 license file, which
-        makes this the {standing.rank === 1
+        {standing.n === 1 ? "dog" : "dogs"} on the city’s {FILE_YEAR} license file,
+        which makes this the {standing.rank === 1
           ? "most common breed"
           : `${ordinal(standing.rank)} most common of ${count(standing.of)} breeds`}.
       {:else}
         <strong class="numeric font-bold text-foreground"
           >{count(standing.n)}</strong
         >
-        {standing.n === 1 ? "dog" : "dogs"} on the city’s 2026 license file {standing.n ===
+        {standing.n === 1 ? "dog" : "dogs"} on the city’s {FILE_YEAR} license file
+        {standing.n === 1 ? "has" : "share"} this name, which is the {standing.rank ===
         1
-          ? "has"
-          : "share"} this name, which is the {standing.rank === 1
           ? "most common"
           : `${ordinal(standing.rank)} most common`}.
       {/if}

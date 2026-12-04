@@ -4,6 +4,7 @@
   import Plate from "#lib/components/brand/plate.svelte";
   import Dialog from "#lib/components/chrome/dialog.svelte";
   import Picker from "#lib/components/chrome/picker.svelte";
+  import { FILE_YEAR } from "#lib/edition.js";
   import {
     COLLARS,
     everyone,
@@ -93,10 +94,10 @@
 
     const n = city.names[nameKey(trimmed)] ?? 0;
     if (n === 0) {
-      return `On the city’s 2026 license file, no more than one dog is named ${nameKey(trimmed)}.`;
+      return `On the city’s ${FILE_YEAR} license file, no more than one dog is named ${nameKey(trimmed)}.`;
     }
 
-    return `On the city’s 2026 license file, ${count(n)} dogs are named ${nameKey(trimmed)}.`;
+    return `On the city’s ${FILE_YEAR} license file, ${count(n)} dogs are named ${nameKey(trimmed)}.`;
   });
 
   const years = $derived(

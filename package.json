@@ -75,6 +75,7 @@
   },
   "packageManager": "pnpm@12.26.0",
   "imports": {
+    "#data/*": "./static/data/*",
     "#lib/*": "./src/lib/*"
   }
 }
