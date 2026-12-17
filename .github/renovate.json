@@ -48,11 +48,6 @@
       "enabled": false
     },
     {
-      "description": "Keep .nvmrc on the major line so it follows every Node 24 release.",
-      "matchManagers": ["nvm"],
-      "rangeStrategy": "replace"
-    },
-    {
       "groupName": "Svelte",
       "matchPackageNames": ["svelte", "svelte-check", "@sveltejs/**"],
       "matchUpdateTypes": ["major"]
